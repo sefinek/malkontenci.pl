@@ -40,6 +40,7 @@ app.use(helmet({
 	},
 }));
 app.use(express.static('public'));
+app.use(require('./routes/Sitemap.js'));
 app.use(express.json({ limit: '8kb' }));
 app.use(logger);
 if (isProd) app.use(globalLimiter);
