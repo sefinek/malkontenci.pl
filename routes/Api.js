@@ -42,15 +42,17 @@ const consumeTestLimit = ip => Promise.all([
 	incrWithExpiry(`malkontencipl:test-limit:week:${ip}`, TEST_LIMIT_WEEK_WINDOW_S),
 ]);
 
+const TURNSTILE_MAX_TOKEN_LENGTH = 2048;
+
 const verifyTurnstile = async (token, ip) => {
-	if (typeof token !== 'string' || !token) return false;
+	if (typeof token !== 'string' || !token || token.length > TURNSTILE_MAX_TOKEN_LENGTH) return false;
 
 	try {
 		const { data } = await axios.post('https://challenges.cloudflare.com/turnstile/v0/siteverify', new URLSearchParams({
 			secret: process.env.TURNSTILE_SECRET,
 			response: token,
 			remoteip: ip,
-		}));
+		}), { timeout: 5000 });
 
 		if (data.success !== true) {
 			const errors = Array.isArray(data['error-codes']) ? data['error-codes'] : [];
