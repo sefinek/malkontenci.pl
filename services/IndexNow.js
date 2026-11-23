@@ -2,13 +2,13 @@ const fs = require('node:fs');
 const axios = require('./axios.js');
 const pkg = require('../package.json');
 
-const FILENAME = 'dOsyFkAdpVV3UgT9XcAyyI8mM3PISZCJVgrQQusfuHlZv7Nua3fT2nPaEsz8BQ6SWILB86pGt1CJtb4DLepm5PCglHUCK9ZrHd5';
+const FILENAME = '4c0b2d985c92495e96b40d38b27b0471';
 const DOMAIN = pkg.homepage.replace('https://', '');
 const BATCH_SIZE = 10000;
 
-const parseSitemap = () => {
-	const xml = fs.readFileSync('public/sitemap.xml', 'utf8');
-	return [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].trim());
+const fetchSitemapUrls = async () => {
+	const { data } = await axios.get(`https://${DOMAIN}/sitemap.xml`, { responseType: 'text' });
+	return [...data.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].trim());
 };
 
 const submitToIndexNow = async (key, urls, batchNum, totalBatches) => {
@@ -36,7 +36,7 @@ const submitToIndexNow = async (key, urls, batchNum, totalBatches) => {
 	console.log('Domain:', DOMAIN);
 
 	const key = fs.readFileSync(`public/${FILENAME}.txt`, 'utf8').trim();
-	const urls = parseSitemap();
+	const urls = await fetchSitemapUrls();
 	console.log(`Parsed URLs: ${urls.length}`);
 
 	const totalBatches = Math.ceil(urls.length / BATCH_SIZE);
