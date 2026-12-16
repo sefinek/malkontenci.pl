@@ -10,7 +10,7 @@ const timeout = require('./middlewares/timeout.js');
 const logger = require('./middlewares/morgan.js');
 const { globalLimiter } = require('./middlewares/ratelimit.js');
 const session = require('./middlewares/session.js');
-const { RenderError } = require('./utils/errors.js');
+const { RenderError, ApiError } = require('./utils/errors.js');
 
 // Mongoose & passport initialization
 require('./database/mongoose.js');
@@ -41,9 +41,9 @@ app.use(helmet({
 }));
 app.use(express.static('public'));
 app.use(require('./routes/Sitemap.js'));
-app.use(express.json({ limit: '8kb' }));
 app.use(logger);
 if (isProd) app.use(globalLimiter);
+app.use(express.json({ limit: '8kb' }));
 app.use(timeout());
 app.use(session);
 
@@ -58,7 +58,17 @@ app.use('/api/v1', APIRouter);
 
 // Error handling
 app.use((req, res) => RenderError(res, 404));
-app.use((err, req, res, _next) => RenderError(res, 500, err));
+app.use((err, req, res, next) => {
+	if (res.headersSent) return next(err);
+
+	const status = err.status || err.statusCode;
+	if (status >= 400 && status < 500 && (err.expose || err instanceof URIError)) {
+		console.warn(`[${status}] ${err.type || err.name}: ${req.method} - ${req.ip}`);
+		return ApiError(res, status, null, status === 413 ? 'Przesłane dane są zbyt duże.' : 'Nieprawidłowe żądanie.');
+	}
+
+	RenderError(res, 500, err);
+});
 
 // Start the server
 app.listen(PORT, () => process.send ? process.send('ready') : console.log(`Server running at ${DOMAIN}:${PORT}`));
