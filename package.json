@@ -16,7 +16,7 @@
   "main": "index.js",
   "scripts": {
     "indexnow": "node services/IndexNow.js",
-    "m": "ncu -u && npm install && npm update",
+    "m": "ncu -u --reject connect-redis && npm install && npm update",
     "pull": "git pull origin main",
     "update": "npm run pull && npm ci --omit=dev && pm2 restart mki"
   },
