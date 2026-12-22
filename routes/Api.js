@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const { certificateLimiter } = require('../middlewares/ratelimit.js');
+const { certificateLimiter } = require('../middleware/ratelimit.js');
 const { generateCertificate, generateReferral } = require('../utils/certificate.js');
 const { ARCHETYPES, ARCHETYPE_TITLES, getArchetype } = require('../utils/archetypes.js');
 const { PET_QUESTION, PUBLIC_QUESTIONS, computeScore } = require('../utils/questions.js');

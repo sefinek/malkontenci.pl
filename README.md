@@ -38,7 +38,7 @@ Serwis domyślnie wystartuje pod adresem http://127.0.0.1:8080.
 ## Struktura projektu
 ```text
 assets/       fonty używane podczas generowania certyfikatów
-middlewares/  middleware Expressa
+middleware/   middleware Expressa
 public/       statyczne CSS, JavaScript, obrazy, dźwięki i filmy
 routes/       trasy stron oraz API
 services/     połączenie z Redisem i usługi pomocnicze

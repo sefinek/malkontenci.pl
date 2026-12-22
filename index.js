@@ -6,10 +6,10 @@ const { DOMAIN, NODE_ENV, PORT } = process.env;
 const isProd = NODE_ENV === 'production';
 
 // Middleware imports
-const timeout = require('./middlewares/timeout.js');
-const logger = require('./middlewares/morgan.js');
-const { globalLimiter } = require('./middlewares/ratelimit.js');
-const session = require('./middlewares/session.js');
+const timeout = require('./middleware/timeout.js');
+const logger = require('./middleware/morgan.js');
+const { globalLimiter } = require('./middleware/ratelimit.js');
+const session = require('./middleware/session.js');
 const { RenderError, ApiError } = require('./utils/errors.js');
 
 // Mongoose & passport initialization
