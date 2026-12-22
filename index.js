@@ -44,7 +44,7 @@ app.use(require('./routes/Sitemap.js'));
 app.use(logger);
 if (isProd) app.use(globalLimiter);
 app.use(express.json({ limit: '8kb' }));
-app.use(timeout());
+app.use(timeout({ ms: 15000, onTimeout: (req, res) => RenderError(res, 503) }));
 app.use(session);
 
 
