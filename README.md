@@ -13,7 +13,7 @@ Strona produkcyjna: [malkontenci.pl](https://malkontenci.pl)
 - polityka prywatności, creditsy i manifest aplikacji webowej.
 
 ## Technologie
-- Node.js (>=20.19.0) i Express 5
+- Node.js (>=22.13.0) i Express 5
 - EJS
 - Sharp do generowania grafik
 - MongoDB oraz Redis
