@@ -14,19 +14,17 @@
   "categories": ["entertainment", "lifestyle"],
   "icons": [
     {
-      "src": "/images/brand/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "src": "/images/logo/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-      "src": "/images/brand/icon-512.png",
+      "src": "/images/logo/android-chrome-512x512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "/images/brand/icon-bg-512.png",
+      "src": "/images/logo/maskable-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
